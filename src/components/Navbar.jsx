@@ -1,5 +1,5 @@
 import React, { useState,useContext } from 'react'
-import { MdMenuBook } from 'react-icons/md'
+import { MdMenu, MdMenuBook } from 'react-icons/md'
 // import { FaBook } from 'react-icons/fa'
 import { MdArrowDropDown } from 'react-icons/md'
 import { Link } from 'react-router-dom'
@@ -15,6 +15,7 @@ const Navbar = ({setFilter}) => {
     const [language,setlanguage]=useState(false)
   const { cartdataArr } = useContext(CartContext)
 const { searchText, setSearchText } = useContext(SearchContext);
+const [mobileMenu,setMobileMenu]=useState(false)
   return (
     <div className=' '>
       <div className='flex items-center justify-around h-[100px] mt-5 sticky z-50  '>
@@ -22,14 +23,13 @@ const { searchText, setSearchText } = useContext(SearchContext);
           <h1 className='text-3xl font-bold'>Books <span className='text-orange-400'>Stores</span></h1>
            {/* <img src={logo} className='h-[50px]' alt="" /> */}
        </div>
-        <input className='w-[550px] h-13  bg-gray-300 placeholder:px-3 placeholder:text-[18px] placeholder:font-semibold relative ' type="text" placeholder='Type To Search.....' value={searchText} onChange={(e) => setSearchText(e.target.value)} /> 
-        <FaSearch className="text-gray-500 absolute right-[40%] " size={20} />
+        <input className='lg:w-[550px] w-[300px] h-13  bg-gray-300 placeholder:px-3 placeholder:text-[18px] placeholder:font-semibold relative ' type="text" placeholder='Type To Search.....' value={searchText} onChange={(e) => setSearchText(e.target.value)} /> 
+        <FaSearch className="text-gray-500 absolute right-[30%] lg:right-[32%] " size={20} />
         <div className='flex relative'>
         <h1 className='text-[18px] font-semibold'>Language</h1>
-       <MdArrowDropDown
-      size={30} className="cursor-pointer ml-1  " onClick={(e) => { e.preventDefault(); setlanguage(!language); 
-      }}
-    />  
+       <MdArrowDropDown size={30} className="cursor-pointer ml-1 " onClick={(e) => { e.preventDefault(); setlanguage(!language); 
+      }} />  
+
      { language && <ul className=' absolute right-[1%] w-[150px] text-center bg-black text-white text-[20px] font-semibold  top-[100%] '>
                     <li className='border-b-1 border-gray-300'><Link>hindi</Link></li>
                     <li className=' border-b-1 border-gray-300 '><Link>english</Link></li>
@@ -37,22 +37,20 @@ const { searchText, setSearchText } = useContext(SearchContext);
                     </ul>                
 }  
     </div>
-<div>
-  
-</div>
       </div>
-       <div className='flex justify-between w-[100%] h-[80px] bg-teal-600 px-[100px]  sticky z-50 top-0 mt-15  '>
-        <div className='flex gap-5 '>
-            <div className='flex items-center '>
-        <MdMenuBook size={40} className='text-orange-500'/>
+ <div className='flex justify-between w-[100%] h-[80px] bg-teal-600 px-[100px] lg:sticky relative z-50 top-0 mt-15  '>
+<div className='flex gap-5  '>
+  <div className='flex items-center'>     
          <h1 className='text-[30px]'> <span className=' font-bold '>Books</span><span className='text-orange-400 font-bold '>Hub</span>
            </h1>
             </div>
         </div>  
-        <ul className='flex items-center text-[20px] gap-10 '>
+        {/* mobile Hamburger Icon*/}
+   <div className='absolute right-20 top-1/2 -translate-y-1/2 lg:hidden '>
+   <MdMenu size={35} onClick={() => setMobileMenu(!mobileMenu)} className="cursor-pointer text-white" />
+  </div>
+        <ul className='lg:flex items-center text-[20px] gap-10 hidden '>
             <li><Link to={'/'} className='font-semibold text-black'>Home</Link></li>
-            {/* <li className=' '> <Link to={'/mybook'} className='flex items-center text-green-900 text-[22px] ' > <FaBook  size={20} className='text-green-700' />
-           <span className='font-semibold'>My Book</span> </Link></li> */}
         <li className='relative '><Link to={'/browse'} className='flex items-center text-black text-[20px]'> <span className='font-semibold'>Browse</span><MdArrowDropDown
             size={30} className="cursor-pointer ml-1" onClick={(e) => { e.preventDefault(); setdropdown(!dropdown); 
       }}
@@ -73,6 +71,16 @@ const { searchText, setSearchText } = useContext(SearchContext);
                     {/* <li><Link>math</Link></li> */}
                     </ul>                
 }
+
+{mobileMenu && (
+          <ul className='absolute top-[90px] right-0 w-[30%]  bg-black flex flex-col text-white text-[20px] font-semibold px-20  '>
+            <li className='border-b border-gray-300 p-3 text-[25px] '><Link to='/'>Home</Link></li>
+            <li className='border-b border-white p-3 text-[25px] '><Link to='/browse'>Browse</Link></li>
+            <li className='border-b border-gray-300 p-3 text-[25px] '><Link to='/cart'>Cart</Link></li>
+          </ul> 
+        )}
+
+
         </div>
     </div>
   )

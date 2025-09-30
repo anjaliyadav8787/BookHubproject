@@ -32,15 +32,13 @@ const ExploreMore = () => {
   return (
     <div className="flex flex-col lg:flex-row justify-center items-start gap-6 px-4 sm:px-8 lg:px-12 py-10">
       {/* Book Details Section */}
-      <div className="border-2 bg-[#e7e6e0] w-full lg:w-2/3 rounded-lg shadow-md p-5 sm:p-8">
-        <h1 className="text-2xl sm:text-3xl lg:text-4xl text-red-600 font-bold text-center">
+      <div className="border-2 bg-[#e7e6e0] w-full lg:w-[30%]  rounded-lg shadow-md p-5 sm:p-8">
+        <h1 className="text-2xl sm:text-3xl lg:text-2xl text-red-600 font-bold text-center">
           {book.volumeInfo.title}
         </h1>
 
-        <img
-          src={book.volumeInfo.imageLinks?.thumbnail}
-          alt={book.volumeInfo.title}
-          className="h-[220px] sm:h-[300px] lg:h-[380px] w-auto m-auto mt-6 rounded-lg shadow"
+        <img src={book.volumeInfo.imageLinks?.thumbnail} alt={book.volumeInfo.title}
+          className="h-[200px] sm:h-[300px] lg:h-[220px] w-auto m-auto mt-6 rounded-lg shadow"
         />
 
         <div className="mt-6 space-y-3 text-sm sm:text-base md:text-lg px-1 sm:px-4">
@@ -48,10 +46,10 @@ const ExploreMore = () => {
             <span className="font-bold">Book: </span>
             {book.volumeInfo.authors?.join(", ")}
           </h2>
-          <p>
+          {/* <p>
             <span className="font-bold">Categories: </span>
             {book.volumeInfo.categories}
-          </p>
+          </p> */}
           <p>
             <span className="font-bold">Language: </span>
             {book.volumeInfo.language}
@@ -68,26 +66,26 @@ const ExploreMore = () => {
             <span className="font-bold">Page Count: </span>
             {book.volumeInfo.pageCount}
           </p>
-          <p>
+          {/* <p>
             <span className="font-bold">Publisher: </span>
             {book.volumeInfo.publisher}
-          </p>
+          </p> */}
           <p>
             <span className="font-bold">Print Type: </span>
             {book.volumeInfo.printType}
           </p>
-          <p>
+          {/* <p>
             <span className="font-bold">Maturity Rating: </span>
             {book.volumeInfo.maturityRating}
-          </p>
-          <p>
+          </p> */}
+          {/* <p>
             <span className="font-bold">Content Version: </span>
             {book.volumeInfo.contentVersion}
-          </p>
-          <p className="leading-relaxed">
+          </p> */}
+          {/* <p className="leading-relaxed">
             <span className="font-bold">Description: </span>
             {book.volumeInfo.description}
-          </p>
+          </p> */}
         </div>
       </div>
 

@@ -19,8 +19,7 @@ const Footer = () => {
           <h2 className="text-lg sm:text-xl font-semibold text-white mb-4">Quick Links</h2>
           <ul className="space-y-2 text-sm sm:text-base">
             <li><a href="#" className="hover:text-red-500 transition">Home</a></li>
-            <li><a href="#" className="hover:text-red-500 transition">About</a></li>
-            <li><a href="#" className="hover:text-red-500 transition">Shop</a></li>
+            <li><a href="#" className="hover:text-red-500 transition">Browse</a></li>
             <li><a href="#" className="hover:text-red-500 transition">Contact</a></li>
           </ul>
         </div>

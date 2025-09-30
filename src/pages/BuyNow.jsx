@@ -14,6 +14,32 @@ const BuyNow = () => {
 
   const isFromHome = !!buyNowItem.volumeInfo;
 
+  // ✅ Razorpay payment handler
+  const handlePayment = () => {
+    const options = {
+      key: "rzp_test_1234567890abcdef", // apna Razorpay test key
+      amount: (!isFromHome ? buyNowItem.price * 100 : 50000), // paise me (100 = ₹1)
+      currency: "INR",
+      name: "MyStore",
+      description: "Book Purchase",
+      image: "https://yourstore.com/logo.png",
+      handler: function (response) {
+        alert("Payment Successful! Payment ID: " + response.razorpay_payment_id);
+      },
+      prefill: {
+        name: "Anjali",
+        email: "anjali@example.com",
+        contact: "9999999999",
+      },
+      theme: {
+        color: "#3399cc",
+      },
+    };
+
+    const rzp1 = new window.Razorpay(options);
+    rzp1.open();
+  };
+
   return (
     <div className="flex flex-col items-center justify-center min-h-[80vh] w-full max-w-[500px] px-4 sm:px-6 md:px-8 m-auto">
       {/* Image */}
@@ -46,8 +72,11 @@ const BuyNow = () => {
         </p>
       )}
 
-      {/* Button */}
-      <button className="mt-6 w-full sm:w-auto bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition">
+      {/* ✅ Payment Button */}
+      <button
+        onClick={handlePayment}
+        className="mt-6 w-full sm:w-auto bg-green-600 text-white px-6 py-2 rounded-lg font-semibold hover:bg-green-700 transition"
+      >
         Proceed to Payment
       </button>
     </div>
